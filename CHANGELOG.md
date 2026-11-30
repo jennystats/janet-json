@@ -34,7 +34,7 @@
 - Duplicate keys: the previous version kept the last value. `decode`
   refuses the input. A program that relied on last-wins must handle the
   `duplicate-member` refusal instead.
-- Speed: decoding takes about four times longer than the previous
+- Speed: decoding takes about five times longer than the previous
   version (2 to 7 times across file shapes). The reason is the
   additional checks: the library builds a full map of the file, marks
   the place of every value and walks it before it answers. The checks
