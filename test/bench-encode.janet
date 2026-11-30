@@ -34,7 +34,9 @@
 
 (printf "n = %d values per fixture, min of 5 timed runs\n" n)
 (printf "%-14s %12s %12s %8s\n" "fixture" "single-pass" "json/encode" "ratio")
-(each [name xs] [["decimals" decimals] ["full-mantissa" full-mantissa] ["integers" integers]]
+(each [name xs] [["decimals" decimals]
+                  ["full-mantissa" full-mantissa]
+                  ["integers" integers]]
   (def t-single (time-min5 (fn [] (single-pass xs))))
   (def t-mod (time-min5 (fn [] (json/encode xs))))
   (printf "%-14s %10.2fms %10.2fms %7.2fx\n"
