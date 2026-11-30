@@ -74,13 +74,12 @@ jpm install https://github.com/jennystats/janet-json
 
 ## What version 0.2.0 gives you
 
-The library checks your data and tells the truth about it. These are
-the things it does for you.
+The library checks your data and tells the truth about it.
 
-### It tells the truth about bad data
+### About bad data
 
 The previous version kept the last duplicate value. It said nothing.
-`decode` refuses the input. The refusal names the error. It gives
+`decode` refuses the input. The refusal names the error. It provides
 the exact place in the file. You find bad data at once. You never get
 a quietly wrong answer.
 
@@ -91,7 +90,7 @@ sits. `decode` refuses it. No value is silently dropped. The byte-exact
 paths keep both members: `parse` records each one with its own offset,
 and `encode-tree` writes them unchanged.
 
-### It always gives the same answer for the same problem
+### It always returns the same answer for the same problem
 
 A file can hold more than one error. The library ranks the errors.
 The highest-ranked error wins. The same file always produces the same
@@ -99,9 +98,9 @@ error. Your programs can depend on this.
 
 ### It never crashes on bad input
 
-Every entry gives a good result or a clean refusal. There is no third
+Every entry returns a good result or a clean refusal. There is no third
 state. This holds for data you read from a file. It also holds for
-data your program builds by hand. A mistake in hand-built data gets
+data your program builds by hand. A mistake in hand-built data has
 the same clear refusal.
 
 ### It checks the details
@@ -109,7 +108,7 @@ the same clear refusal.
 Text must be valid UTF-8. `decode` refuses text that is not valid UTF-8
 and numbers outside the finite double range; `parse` keeps the exact
 lexeme of any JSON number, including one outside that range. The output
-has one fixed form. The same data always gives the same bytes. Write the
+has one fixed form. The same data always returns the same bytes. Write the
 same file twice, and the bytes match.
 
 ### Member order and number spelling are kept
@@ -120,8 +119,8 @@ negative zero. The output form is fixed.
 
 ### Refusals carry a precise path
 
-A refusal names the exact value. It gives the array position. It gives
-the escaped name. It gives the occurrence number. Your program can
+A refusal names the exact value. It provides the array position. It returns
+the escaped name. It shows the occurrence number. Your program can
 point at the exact value, not just the line.
 
 ### Bounded reads with a stop
@@ -140,8 +139,8 @@ This version is slower to decode than the previous version. Most
 files take about five times longer. The reason is the additional
 checks: the library builds a full map of the file, marks the place of
 every value and walks it before it answers. The checks mean fewer
-errors in your programs and data you can verify. The times stay small;
-the test files decode in well under a millisecond.
+errors in your programs and data you can verify. The times stay small.
+Test files decoded in well under a millisecond.
 
 ## The two paths
 
